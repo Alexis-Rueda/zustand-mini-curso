@@ -1,6 +1,7 @@
 import { create, type StateCreator } from "zustand";
-import { createJSONStorage, StateStorage } from "zustand/middleware";
 import { persist } from "zustand/middleware";
+// import { customSessionStorage } from "../storages/session.storage";
+import { fireBaseStorage } from "../storages/firebase.storage";
 
 
 interface PersonState {
@@ -18,27 +19,12 @@ interface Actions {
 const storeAPI: StateCreator<PersonState & Actions> = (set) => ({
     firstName: '',
     lastName: '',
-    age: 29,
+    age: 0,
 
     setFirstName: (firstName: string) => set(store => ({ firstName })),
     setLastName: (lastName: string) => set(store => ({ lastName })),
     setAge: (age: number) => set(store => ({ age })),
 });
-
-const sessionStorage: StateStorage = {
-
-    getItem: function (name: string): string | null | Promise<string | null> {
-        console.log(name);
-        return null
-    },
-    setItem: function (name: string, value: string): void | Promise<void> {
-        console.log('setItem', { name, value });
-
-    },
-    removeItem: function (name: string): void | Promise<void> {
-        console.log('removeItem', name);
-    }
-}
 
 export const usePersonStore = create<PersonState & Actions>()(
 
@@ -46,7 +32,8 @@ export const usePersonStore = create<PersonState & Actions>()(
         storeAPI,
         {
             name: 'person-store',
-            storage: createJSONStorage(() => sessionStorage),
+            // storage: customSessionStorage,
+            storage: fireBaseStorage,
             // partialize: (state) => ({ age: state.age }),
             partialize: (state) =>
                 Object.fromEntries(
