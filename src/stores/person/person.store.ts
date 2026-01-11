@@ -1,7 +1,7 @@
 import { create, type StateCreator } from "zustand";
 import { devtools, persist } from "zustand/middleware";
-// import { customSessionStorage } from "../storages/session.storage";
-import { fireBaseStorage } from "../storages/firebase.storage";
+import { customSessionStorage } from "../storages/session.storage";
+// import { fireBaseStorage } from "../storages/firebase.storage";
 
 
 interface PersonState {
@@ -35,8 +35,8 @@ export const usePersonStore = create<PersonState & Actions>()(
             storeAPI,
             {
                 name: 'person-store',
-                // storage: customSessionStorage,
-                storage: fireBaseStorage,
+                storage: customSessionStorage,
+                // storage: fireBaseStorage,
                 // partialize: (state) => ({ age: state.age }),
                 partialize: (state) =>
                     Object.fromEntries(
